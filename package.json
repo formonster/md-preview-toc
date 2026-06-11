@@ -1,0 +1,85 @@
+{
+  "name": "md-preview-toc",
+  "displayName": "MD Preview + TOC",
+  "description": "Markdown preview with auto-extracted table of contents sidebar",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "publisher": "tita",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist",
+    "src/webview.html"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdPreviewToc.showPreview",
+        "title": "Show MD Preview with TOC",
+        "icon": "$(eye)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdPreviewToc.showPreview",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "mdPreviewToc.showPreview",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && webpack",
+    "watch": "npm-run-all -p watch:*",
+    "watch:acp": "webpack --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && webpack --mode production --devtool hidden-source-map",
+    "lint": "eslint src --ext ts",
+    "check-types": "tsc --noEmit --project tsconfig.json",
+    "test": "vscode-test",
+    "build": "webpack --mode production --devtool hidden-source-map",
+    "run-in-extension": "code --extensionDevelopmentPath=$PWD"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/markdown-it": "^14.1.1",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-import-resolver-typescript": "^3.5.1",
+    "eslint-plugin-import": "^2.26.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "glob": "^8.0.3",
+    "minimatch": "^5.1.0",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^2.8.0",
+    "ts-loader": "^9.4.2",
+    "tsconfig-paths-webpack-plugin": "^4.0.0",
+    "typescript": "^4.9.4",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.0",
+    "webpack-merge": "^5.8.0"
+  }
+}

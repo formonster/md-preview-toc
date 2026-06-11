@@ -1,0 +1,9 @@
+dist/**
+src/**
+*.ts
+*.d.ts
+tsconfig.json
+.eslintrc.json
+pnpm-lock.yaml
+TEST-MD.md
+node_modules
